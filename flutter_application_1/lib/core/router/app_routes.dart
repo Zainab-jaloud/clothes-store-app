@@ -12,4 +12,5 @@
   static const String search = '/search';
   static const String favorite = '/favorite';
   static const String myCart = '/mycart';
+  static const String notifications = '/notifications';
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/constants/app_colors.dart';
 import 'package:flutter_application_1/core/constants/app_text_style.dart';
 import 'package:flutter_application_1/core/constants/assets.dart';
-import 'package:flutter_application_1/core/helpful_function/auth_save_data.dart';
 import 'package:flutter_application_1/core/helpful_function/validators.dart';
 import 'package:flutter_application_1/core/router/app_routes.dart';
 import 'package:flutter_application_1/view/auth_section/log_in_section/log_in_controller/log_in_controller.dart';

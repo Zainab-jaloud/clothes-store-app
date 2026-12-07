@@ -6,9 +6,7 @@ import 'package:flutter_application_1/view/favorite_section/favorite_controller/
 class FavoriteBinding extends Bindings {
   @override
   void dependencies() {
- 
- 
-    Get.lazyPut<FavoriteController>(
+ Get.lazyPut<FavoriteController>(
       () => FavoriteController(),
     );
   }

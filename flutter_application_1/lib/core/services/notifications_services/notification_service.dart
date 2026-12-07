@@ -1,5 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/view/notifications_section/notifications_controller/notifications_controller.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 
@@ -10,6 +11,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 class NotificationService extends GetxService {
   NotificationService();
+  
 
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotificationsPlugin =
@@ -97,7 +99,13 @@ void _listenToTokenRefresh(void Function(String token) onToken) {
 
 Future<void> _configureForegroundMessages() async {
   FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-    final notification = message.notification;
+    
+     final notification = message.notification;
+
+    Get.find<NotificationController>().addNotification(
+      title: notification?.title ?? 'No Title',
+      body: notification?.body ?? 'No Body',
+    );
 
     if (notification == null) return;
 
@@ -183,5 +191,9 @@ Future<void> sendNotification({
       notificationDetails: details,
       payload: payload,
     );
+     Get.find<NotificationController>().addNotification(
+    title: title,
+    body: body,
+  );
   }
 }

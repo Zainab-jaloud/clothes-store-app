@@ -9,16 +9,14 @@ import 'package:flutter_application_1/view/credit_card_section/credit_card_scree
 import 'package:flutter_application_1/view/credit_card_section/credit_card_screen/credit_card_screen.dart';
 import 'package:flutter_application_1/view/credit_card_section/credit_card_screen/error_screen.dart';
 import 'package:flutter_application_1/view/details_section/details_binding/details_binding.dart';
-import 'package:flutter_application_1/view/details_section/details_controller/detail_controller.dart';
 import 'package:flutter_application_1/view/details_section/details_screen/details_screen.dart';
 import 'package:flutter_application_1/view/favorite_section/favorite_binding/favorite_binding.dart';
-import 'package:flutter_application_1/view/favorite_section/favorite_controller/favorite_controller.dart';
 import 'package:flutter_application_1/view/favorite_section/favorite_screen/favorite_screen.dart';
-import 'package:flutter_application_1/view/home_section/controller/products_controller.dart';
 import 'package:flutter_application_1/view/home_section/home_binding/home_binding.dart';
 import 'package:flutter_application_1/view/home_section/home_screen/home_screen.dart';
-import 'package:flutter_application_1/view/my_cart_section/my_cart_controller/my_cart_controller.dart';
 import 'package:flutter_application_1/view/my_cart_section/my_cart_screen/my_cart_screen.dart';
+import 'package:flutter_application_1/view/notifications_section/notifications_controller/notifications_controller.dart';
+import 'package:flutter_application_1/view/notifications_section/notifications_screen/notifications_screen.dart';
 import 'package:flutter_application_1/view/onboarding_section/onboarding_screen/onboarding_screen.dart';
 import 'package:flutter_application_1/view/search_section/search_screen/search_screen.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -49,6 +47,11 @@ class AppPages {
       name: AppRoutes.home,
       binding:HomeBinding(),
       page: () => const HomeScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.notifications,
+      binding: BindingsBuilder((){Get.put(NotificationController());}),
+      page: () => const NotificationsScreen(),
     ),
 
 

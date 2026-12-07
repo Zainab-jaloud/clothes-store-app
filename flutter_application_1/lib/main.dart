@@ -1,6 +1,5 @@
  import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/router/app_pages.dart';
-import 'package:flutter_application_1/core/router/app_routes.dart';
 import 'package:flutter_application_1/binding/initialize_bindings.dart';
 import 'package:flutter_application_1/view/auth_section/services/auth_service/auth_initialization.dart';
 import 'package:flutter_application_1/core/services/notifications_services/fcm_token_manager.dart';

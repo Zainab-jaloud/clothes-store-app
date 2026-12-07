@@ -6,7 +6,6 @@ import 'package:flutter_application_1/core/router/app_routes.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:go_router/go_router.dart';
 class HomeHeader extends StatefulWidget {
   const HomeHeader({super.key, required this.controller});
 final ProductsController controller;
@@ -23,7 +22,7 @@ class _HomeHeaderState extends State<HomeHeader> {
         children: [
            Text('Geeta.',style:AppTextStyle.title,),
             Spacer(),
-            SvgPicture.asset(AssetsData.notificaton)  ,       
+            GestureDetector(onTap: () => Get.toNamed(AppRoutes.notifications),child: SvgPicture.asset(AssetsData.notificaton))  ,       
             GestureDetector(onTap: () => Get.toNamed(AppRoutes.myCart),child: SvgPicture.asset(AssetsData.shoppingBag))  ,         
             GestureDetector(onTap: () {
               Get.toNamed(AppRoutes.favorite);
