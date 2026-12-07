@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "468988235026",
+    "project_id": "clothes-app-task5v11",
+    "storage_bucket": "clothes-app-task5v11.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468988235026:android:e35d30673e168c0950f7cb",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmf_j-udFSqIEz7qFDzfR7Oq5EDhSCRS4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
