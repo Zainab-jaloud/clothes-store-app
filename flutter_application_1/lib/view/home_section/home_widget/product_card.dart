@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/controllers/price_data_controller.dart';
 import 'package:flutter_application_1/core/constants/app_colors.dart';
 import 'package:flutter_application_1/core/constants/app_text_style.dart';
 import 'package:flutter_application_1/core/constants/assets.dart';
@@ -99,8 +100,9 @@ class ProductCard extends StatelessWidget {
             letterSpacing: -0.01,
           ),
         ),
-
-        Text.rich(
+ Obx(() {
+    final price = Get.find<PriceDataController>().oldPrice.value;
+     return Text.rich(
           TextSpan(
             children: [
               TextSpan(
@@ -111,19 +113,13 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
               TextSpan(
-                text: product.price.toInt().toString(),
+                text:price.toStringAsFixed(2),
                 style: AppTextStyle.title.copyWith(
                   fontSize: 19,
                   color: AppColors.categoryColor,
                 ),
               ),
-              TextSpan(
-                text: '.00 ',
-                style: AppTextStyle.title.copyWith(
-                  fontSize: 15,
-                  color: AppColors.categoryColor,
-                ),
-              ),
+              
               TextSpan(
                 text: 'USD',
                 style: AppTextStyle.title.copyWith(
@@ -132,8 +128,8 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
+          )
+     ); }  ),
       ],
     );
   }

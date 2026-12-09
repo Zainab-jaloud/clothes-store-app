@@ -1,6 +1,6 @@
 
 import 'package:get/get.dart';
-import '../core/services/root_detection_service.dart';
+import '../core/services/native_detection_service/root_detection_service.dart';
 
 class RootDetectionController extends GetxController {
   final RootDetectionService _service = RootDetectionService();

@@ -1,3 +1,4 @@
+import 'package:flutter_application_1/controllers/price_data_controller.dart';
 import 'package:flutter_application_1/controllers/root_detection_controller.dart';
 import 'package:flutter_application_1/core/helpful_function/auth_save_data.dart';
 import 'package:flutter_application_1/core/services/notifications_services/notification_service.dart';
@@ -21,8 +22,8 @@ Get.put<NotificationController>(
   NotificationController(),
   permanent: true,
 );
-Get.lazyPut<RootDetectionController>(
-  () => RootDetectionController(),
+Get.lazyPut<PriceDataController>(
+  () => PriceDataController(),
 );
   }
 }

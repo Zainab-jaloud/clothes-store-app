@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/controllers/price_data_controller.dart';
 import 'package:flutter_application_1/core/constants/app_colors.dart';
 import 'package:flutter_application_1/core/constants/app_text_style.dart';
 import 'package:flutter_application_1/core/constants/assets.dart';
 import 'package:flutter_application_1/view/details_section/details_screen/details_screen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 class ProductDetails extends StatelessWidget {
   const ProductDetails({
@@ -34,33 +36,39 @@ class ProductDetails extends StatelessWidget {
         ],
       )],),
       Spacer(),
-       Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '\$',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 19,
-                            color: AppColors.titleColor), ),
-                        TextSpan(
-                          text: widget.product.price.toInt().toString(),
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 19,
-                            color: AppColors.titleColor,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '.00 ',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 15,
-                            color: AppColors.titleColor,
-                          ),
-                        ),
-                        TextSpan(
-                          text: 'USD',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 13,
-                            color: AppColors.titleColor,),),],),),
+   
+Obx(() {
+  final price = Get.find<PriceDataController>().oldPrice.value;
+
+  return Text.rich(
+    TextSpan(
+      children: [
+        TextSpan(
+          text: '\$',
+          style: AppTextStyle.title.copyWith(
+            fontSize: 19,
+            color: AppColors.titleColor,
+          ),
+        ),
+        TextSpan(
+          text: price.toStringAsFixed(2),
+          style: AppTextStyle.title.copyWith(
+            fontSize: 19,
+            color: AppColors.titleColor,
+          ),
+        ),
+        TextSpan(
+          text: ' USD',
+          style: AppTextStyle.title.copyWith(
+            fontSize: 13,
+            color: AppColors.titleColor,
+          ),
+        ),
+      ],
+    ),
+  );
+}),
+
     ],);
   }
 }

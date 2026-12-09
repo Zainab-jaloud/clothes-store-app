@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/controllers/price_data_controller.dart';
 import 'package:flutter_application_1/core/constants/app_colors.dart';
 import 'package:flutter_application_1/core/constants/app_text_style.dart';
 import 'package:flutter_application_1/model/products_model.dart';
 import 'package:flutter_application_1/view/details_section/details_screen/details_widget/details_counter.dart';
 import 'package:flutter_application_1/view/favorite_section/favorit_widget/favorite_bottom_sheet.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class FavoriteProductsCard extends StatelessWidget {
     const FavoriteProductsCard({super.key, required this.product,required this.isFavorite});
@@ -63,33 +65,37 @@ class FavoriteProductsCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical:15),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '\$',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 19,
-                            color: AppColors.titleColor), ),
-                        TextSpan(
-                          text: product.price.toInt().toString(),
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 19,
-                            color: AppColors.titleColor,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '.00 ',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 15,
-                            color: AppColors.titleColor,
-                          ),
-                        ),
-                        TextSpan(
-                          text: 'USD',
-                          style: AppTextStyle.title.copyWith(
-                            fontSize: 13,
-                            color: AppColors.titleColor,),),],),),
+                  child: Obx(() {
+    final price = Get.find<PriceDataController>().oldPrice.value;
+
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '\$',
+            style: AppTextStyle.title.copyWith(
+              fontSize: 19,
+              color: AppColors.titleColor,
+            ),
+          ),
+          TextSpan(
+            text: price.toStringAsFixed(2),
+            style: AppTextStyle.title.copyWith(
+              fontSize: 19,
+              color: AppColors.titleColor,
+            ),
+          ),
+          TextSpan(
+            text: ' USD',
+            style: AppTextStyle.title.copyWith(
+              fontSize: 13,
+              color: AppColors.titleColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }),
                 ),
                 SizedBox(height:30.h),
                   Expanded(child:isFavorite?

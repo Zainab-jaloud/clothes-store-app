@@ -1,7 +1,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_application_1/core/classes/status_class.dart';
-import 'package:flutter_application_1/core/services/products_service.dart';
+import 'package:flutter_application_1/core/services/products_service/products_service.dart';
 import 'package:flutter_application_1/model/catergories_model.dart';
 import 'package:flutter_application_1/model/products_model.dart';
 import 'package:get/get.dart';
